@@ -1,0 +1,7 @@
+{
+  "name": "SENDRA",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "react-vite"
+}
