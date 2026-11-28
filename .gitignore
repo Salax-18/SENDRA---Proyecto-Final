@@ -35,3 +35,22 @@ yarn-error.log*
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Android local files and build outputs
+android/local.properties
+android/.gradle/
+android/.idea/
+android/build/
+android/app/build/
+
+# Signing credentials
+*.jks
+*.keystore
+
+# Logs
+*.log

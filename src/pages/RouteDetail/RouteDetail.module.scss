@@ -1,0 +1,610 @@
+
+/* =========================================
+   CONTENEDOR GENERAL
+========================================= */
+
+.content {
+  --background: var(--forest-deep);
+}
+
+.page {
+  min-height: 100%;
+  padding-bottom: 150px;
+  background: var(--forest-deep);
+  color: var(--beige);
+}
+
+/* =========================================
+   PORTADA
+========================================= */
+
+.hero {
+  position: relative;
+  height: 540px;
+  min-height: 480px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+}
+
+.heroImage {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transform: scale(1.02);
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(5, 15, 9, 0.12) 0%,
+    rgba(5, 15, 9, 0.04) 35%,
+    rgba(5, 20, 11, 0.55) 65%,
+    var(--forest-deep) 100%
+  );
+}
+
+.backButton,
+.favoriteButton {
+  position: absolute;
+  z-index: 2;
+  top: 18px;
+
+  width: 48px;
+  height: 48px;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid rgba(244, 234, 215, 0.12);
+  border-radius: 50%;
+
+  background: rgba(10, 20, 13, 0.55);
+  color: var(--beige);
+
+  ion-icon {
+    font-size: 23px;
+  }
+}
+
+.backButton {
+  left: 18px;
+}
+
+.favoriteButton {
+  right: 18px;
+}
+
+.heroInfo {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 25px 18px 28px;
+
+  h1 {
+    max-width: 100%;
+    margin: 12px 0 10px;
+
+    color: var(--beige);
+    font-family: var(--font-display);
+    font-size: clamp(40px, 11vw, 66px);
+    font-weight: 800;
+    line-height: 0.95;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+  }
+
+  p {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    margin: 0;
+    color: var(--sand);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.4;
+
+    ion-icon {
+      flex-shrink: 0;
+      font-size: 20px;
+    }
+  }
+}
+
+.difficulty {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  color: var(--beige);
+  font-size: 13px;
+  font-weight: 700;
+
+  span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #91b57c;
+  }
+}
+
+/* =========================================
+   ESTADÍSTICAS
+========================================= */
+
+.routeStats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  margin: 12px 16px 0;
+  overflow: hidden;
+
+  background: #142319;
+  border: 1px solid rgba(244, 234, 215, 0.12);
+  border-radius: 32px;
+}
+
+.stat {
+  min-width: 0;
+  min-height: 85px;
+  padding: 12px 4px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+
+  border-right: 1px solid rgba(244, 234, 215, 0.1);
+
+  strong {
+    color: var(--beige);
+    font-family: var(--font-display);
+    font-size: clamp(20px, 6vw, 29px);
+    font-weight: 600;
+    line-height: 1;
+
+    small {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 500;
+    }
+  }
+
+  span {
+    color: var(--sand);
+    font-size: 10px;
+    font-weight: 700;
+    text-align: center;
+  }
+}
+
+.statDifficulty {
+  min-width: 0;
+  padding: 10px 3px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+
+  ion-icon {
+    color: #91b57c;
+    font-size: 23px;
+  }
+
+  span {
+    color: var(--sand);
+    font-size: 9px;
+    font-weight: 700;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+}
+
+.disclaimer {
+  margin: 12px 18px 28px;
+  color: var(--sand);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   SECCIONES DESPLEGABLES
+========================================= */
+
+.sections {
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.accordion {
+  overflow: hidden;
+
+  background: #101c14;
+  border: 1px solid rgba(244, 234, 215, 0.12);
+  border-radius: 34px;
+  transition: background 0.2s ease;
+}
+
+.accordionExpanded {
+  background: #142319;
+}
+
+.accordionHeader {
+  width: 100%;
+  min-height: 94px;
+  padding: 18px 18px;
+
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  border: none;
+  background: transparent;
+  color: var(--beige);
+  text-align: left;
+
+  h2 {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+
+    color: var(--beige);
+    font-family: var(--font-display);
+    font-size: clamp(25px, 7vw, 36px);
+    font-weight: 700;
+    line-height: 0.98;
+    overflow-wrap: anywhere;
+  }
+}
+
+.sectionNumber {
+  flex-shrink: 0;
+  color: var(--clay);
+  font-family: var(--font-display);
+  font-size: 15px;
+}
+
+.chevron {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 50%;
+  background: #203126;
+  color: var(--sand);
+
+  ion-icon {
+    font-size: 20px;
+  }
+}
+
+.accordionContent {
+  padding: 0 22px 24px;
+
+  color: var(--sand);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.7;
+
+  > p {
+    margin: 0;
+  }
+}
+
+/* =========================================
+   CARACTERÍSTICAS
+========================================= */
+
+.detailList {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+
+  > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    padding: 13px 0;
+    border-bottom: 1px solid rgba(244, 234, 215, 0.1);
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    span {
+      color: var(--sand);
+      font-size: 13px;
+    }
+
+    strong {
+      color: var(--beige);
+      font-size: 14px;
+      text-align: right;
+    }
+  }
+}
+
+/* =========================================
+   MAPA
+========================================= */
+
+.mapPlaceholder {
+  min-height: 190px;
+  padding: 24px 18px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  background: #0c1710;
+  border: 1px solid rgba(244, 234, 215, 0.1);
+  border-radius: 22px;
+
+  > ion-icon {
+    color: var(--summit);
+    font-size: 36px;
+  }
+
+  h3 {
+    margin: 12px 0 5px;
+    color: var(--beige);
+    font-family: var(--font-display);
+    font-size: 23px;
+  }
+
+  p {
+    max-width: 270px;
+    margin: 0;
+    color: var(--sand);
+    font-size: 12px;
+    line-height: 1.5;
+  }
+}
+
+/* =========================================
+   ADVERTENCIAS
+========================================= */
+
+.warningContent {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  > ion-icon {
+    flex-shrink: 0;
+    margin-top: 3px;
+    color: var(--summit);
+    font-size: 23px;
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+/* =========================================
+   RECOMENDACIONES Y EQUIPAMIENTO
+========================================= */
+
+.recommendationList {
+  margin: 0;
+  padding-left: 20px;
+
+  li {
+    padding-left: 5px;
+    margin-bottom: 10px;
+
+    &::marker {
+      color: var(--summit);
+    }
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+.bottomSpace {
+  height: 15px;
+}
+
+/* =========================================
+   BARRA INFERIOR
+========================================= */
+
+.bottomBar {
+  position: fixed;
+  z-index: 950;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+
+  min-height: 82px;
+  padding: 9px 10px 9px 18px;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  background: #142319;
+  border: 1px solid rgba(244, 234, 215, 0.13);
+  border-radius: 30px;
+}
+
+.duration {
+  min-width: 78px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  span {
+    color: var(--sand);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+
+  strong {
+    color: var(--beige);
+    font-family: var(--font-display);
+    font-size: 23px;
+    line-height: 1;
+  }
+}
+
+.recordButton {
+  flex: 1;
+  min-width: 0;
+  min-height: 62px;
+  padding: 10px 12px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  border: 1px solid rgba(255, 224, 160, 0.5);
+  border-radius: 40px;
+
+  background: linear-gradient(
+    110deg,
+    var(--summit),
+    var(--clay)
+  );
+
+  color: var(--forest-deep);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+
+  ion-icon {
+    flex-shrink: 0;
+    font-size: 21px;
+  }
+}
+
+/* =========================================
+   RUTA NO ENCONTRADA
+========================================= */
+
+.notFound {
+  min-height: 70vh;
+  padding: 30px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  h1 {
+    color: var(--beige);
+    font-family: var(--font-display);
+  }
+
+  p {
+    color: var(--sand);
+  }
+
+  button {
+    padding: 14px 22px;
+    border: none;
+    border-radius: 30px;
+    background: var(--summit);
+    color: var(--forest-deep);
+    font-weight: 700;
+  }
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 360px) {
+  .hero {
+    height: 500px;
+  }
+
+  .heroInfo {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .routeStats {
+    margin-left: 10px;
+    margin-right: 10px;
+  }
+
+  .stat {
+    min-height: 78px;
+
+    strong {
+      font-size: 19px;
+    }
+
+    span {
+      font-size: 8px;
+    }
+  }
+
+  .statDifficulty span {
+    font-size: 8px;
+  }
+
+  .sections {
+    padding: 0 10px;
+    gap: 14px;
+  }
+
+  .accordionHeader {
+    min-height: 82px;
+    padding: 14px 12px;
+    gap: 9px;
+
+    h2 {
+      font-size: 25px;
+    }
+  }
+
+  .chevron {
+    width: 38px;
+    height: 38px;
+  }
+
+  .bottomBar {
+    left: 7px;
+    right: 7px;
+    padding-left: 12px;
+    gap: 7px;
+  }
+
+  .duration {
+    min-width: 68px;
+
+    strong {
+      font-size: 20px;
+    }
+  }
+
+  .recordButton {
+    font-size: 12px;
+    gap: 5px;
+  }
+}

@@ -1,2 +1,112 @@
-/* For information on how to create your own theme, please refer to:
-http://ionicframework.com/docs/theming/ */
+
+/* =================================
+   SENDRA - DESIGN SYSTEM
+================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;600;700;800;900&family=Figtree:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@1,9..144,500;1,9..144,600&display=swap');
+
+:root {
+
+  /* TIPOGRAFÍAS */
+  --font-sans: 'Figtree', sans-serif;
+  --font-display: 'Big Shoulders Display', sans-serif;
+  --font-serif: 'Fraunces', Georgia, serif;
+
+  /* PALETA ORIGINAL SENDRA */
+  --forest-deep: oklch(0.17 0.025 160);
+  --forest: oklch(0.24 0.04 158);
+  --moss: oklch(0.55 0.09 140);
+  --earth: oklch(0.66 0.12 58);
+  --clay: oklch(0.56 0.13 40);
+  --sand: oklch(0.82 0.05 80);
+  --beige: oklch(0.94 0.025 85);
+  --summit: oklch(0.84 0.14 78);
+  --paper: oklch(0.93 0.03 85);
+  --glass: oklch(0.17 0.025 160 / 0.45);
+
+  /* COLORES SEMÁNTICOS */
+  --background: var(--forest-deep);
+  --foreground: var(--beige);
+  --card: oklch(0.22 0.032 158);
+  --border: oklch(0.94 0.025 85 / 0.1);
+
+  /* DEGRADADOS */
+  --gradient-scrim: linear-gradient(
+    180deg,
+    oklch(0.17 0.025 160 / 0.35) 0%,
+    oklch(0.17 0.025 160 / 0) 28%,
+    oklch(0.17 0.025 160 / 0.15) 55%,
+    oklch(0.17 0.025 160 / 0.92) 88%,
+    var(--forest-deep) 100%
+  );
+
+  --gradient-earth: linear-gradient(
+    135deg,
+    var(--summit),
+    var(--earth) 55%,
+    var(--clay)
+  );
+
+  --gradient-night: radial-gradient(
+    120% 90% at 50% 0%,
+    oklch(0.3 0.05 150) 0%,
+    var(--forest) 45%,
+    var(--forest-deep) 100%
+  );
+
+  /* EFECTOS */
+  --shadow-card: 0 18px 40px -18px oklch(0.08 0.02 160 / 0.8);
+
+  --shadow-glow:
+    0 0 0 1px oklch(0.84 0.14 78 / 0.25),
+    0 10px 40px -8px oklch(0.84 0.14 78 / 0.45);
+
+  --radius: 0.875rem;
+
+  /* CONFIGURACIÓN IONIC */
+  --ion-background-color: var(--forest-deep);
+  --ion-text-color: var(--beige);
+  --ion-font-family: var(--font-sans);
+
+  --ion-color-primary: var(--earth);
+  --ion-color-primary-contrast: var(--forest-deep);
+
+  --ion-color-secondary: var(--moss);
+  --ion-color-secondary-contrast: var(--beige);
+
+  color-scheme: dark;
+}
+
+/* ESTILOS GLOBALES */
+
+html, body {
+  background: var(--forest-deep);
+  color: var(--beige);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+ion-content {
+  --background: var(--forest-deep);
+}
+
+/* CLASES TIPOGRÁFICAS REUTILIZABLES */
+
+.sendra-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.sendra-serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+}
+
+.sendra-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}

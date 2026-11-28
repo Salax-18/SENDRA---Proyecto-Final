@@ -1,0 +1,848 @@
+
+.content {
+  --background: var(--forest-deep);
+}
+
+.page {
+  min-height: 100%;
+  padding-bottom: 115px;
+  background: var(--forest-deep);
+  color: var(--beige);
+}
+
+/* PANTALLA PARA VISITANTES */
+
+.guestScreen {
+  position: relative;
+  min-height: calc(100dvh - 12px);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.backgroundImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.guestOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(5, 15, 9, 0.08) 0%,
+    rgba(5, 20, 11, 0.3) 35%,
+    rgba(5, 20, 11, 0.97) 100%
+  );
+}
+
+.guestContent {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 40px 7% 130px;
+  color: var(--beige);
+
+  h1 {
+    max-width: 400px;
+    margin: 18px 0;
+    font-family: var(--font-display);
+    font-size: clamp(48px, 12vw, 66px);
+    font-weight: 800;
+    line-height: 0.9;
+  }
+
+  p {
+    max-width: 430px;
+    margin: 0 0 26px;
+    color: var(--sand);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+}
+
+.lockIcon {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 22px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(244, 234, 215, 0.2);
+  border-radius: 50%;
+  background: rgba(10, 20, 13, 0.45);
+  color: var(--summit);
+  font-size: 23px;
+}
+
+.eyebrow {
+  display: block;
+  color: var(--summit);
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  line-height: 1.5;
+}
+
+.primaryButton,
+.secondaryButton {
+  width: 100%;
+  min-height: 58px;
+  border-radius: 40px;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.primaryButton {
+  border: 1px solid rgba(255, 224, 160, 0.5);
+  background: linear-gradient(110deg, var(--summit), var(--clay));
+  color: var(--forest-deep);
+}
+
+.secondaryButton {
+  margin-top: 12px;
+  border: 1px solid rgba(244, 234, 215, 0.2);
+  background: rgba(7, 18, 12, 0.4);
+  color: var(--beige);
+}
+
+/* PANTALLA AUTENTICADA */
+
+.authenticatedScreen {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 34px 6% 45px;
+}
+
+.pageHeader {
+  margin-bottom: 25px;
+
+  h1 {
+    margin: 7px 0;
+    color: var(--beige);
+    font-family: var(--font-display);
+    font-size: clamp(38px, 10vw, 48px);
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  p {
+    max-width: 390px;
+    margin: 10px 0 0;
+    color: var(--sand);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+}
+
+/* TARJETA DE PROGRESO */
+
+.summitCard {
+  position: relative;
+  overflow: hidden;
+  padding: 23px 20px;
+  border: 1px solid rgba(244, 234, 215, 0.15);
+  border-radius: 25px;
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      rgba(190, 145, 75, 0.18),
+      transparent 42%
+    ),
+    linear-gradient(145deg, #26392b, #17251b);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
+}
+
+.summitTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+
+  h2 {
+    margin: 7px 0;
+    color: var(--beige);
+    font-family: var(--font-display);
+    font-size: 25px;
+    font-weight: 800;
+  }
+
+  p {
+    max-width: 230px;
+    margin: 0;
+    color: var(--sand);
+    font-size: 12px;
+    line-height: 1.5;
+  }
+}
+
+.cardEyebrow {
+  color: var(--summit);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+.summitIcon {
+  flex: 0 0 52px;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(244, 234, 215, 0.18);
+  border-radius: 18px;
+  background: rgba(244, 234, 215, 0.08);
+  color: var(--summit);
+  font-size: 28px;
+}
+
+.mountainPath {
+  margin-top: 31px;
+}
+
+.pathLine {
+  height: 5px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: rgba(244, 234, 215, 0.15);
+}
+
+.pathProgress {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--moss), var(--summit));
+  transition: width 0.3s ease;
+}
+
+.pathMilestones {
+  display: flex;
+  justify-content: space-between;
+  margin-top: -13px;
+}
+
+.milestone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  color: var(--sand);
+  font-size: 10px;
+}
+
+.milestoneDot {
+  width: 27px;
+  height: 27px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(244, 234, 215, 0.25);
+  border-radius: 50%;
+  background: #26392b;
+  color: var(--summit);
+  font-size: 16px;
+}
+
+.nextLevel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 23px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(244, 234, 215, 0.12);
+  color: var(--sand);
+  font-size: 11px;
+  line-height: 1.4;
+
+  strong {
+    flex-shrink: 0;
+    color: var(--summit);
+    font-size: 17px;
+  }
+}
+
+/* SECCIONES */
+
+.section {
+  margin-top: 32px;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+
+  h2 {
+    margin: 5px 0 0;
+    color: var(--beige);
+    font-family: var(--font-display);
+    font-size: 23px;
+    font-weight: 700;
+  }
+}
+
+.taskCount {
+  padding: 6px 11px;
+  border: 1px solid rgba(244, 234, 215, 0.16);
+  border-radius: 30px;
+  color: var(--summit);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* ESTADÍSTICAS */
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.statCard {
+  min-width: 0;
+  padding: 15px 9px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgba(244, 234, 215, 0.1);
+  border-radius: 18px;
+  background: var(--card);
+  text-align: center;
+
+  strong {
+    color: var(--beige);
+    font-family: var(--font-display);
+    font-size: clamp(20px, 5vw, 27px);
+    line-height: 1;
+    overflow-wrap: anywhere;
+  }
+
+  > span {
+    color: var(--sand);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+  }
+}
+
+.statIcon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: rgba(190, 145, 75, 0.12);
+  color: var(--summit);
+  font-size: 19px;
+}
+
+/* PREPARACIÓN */
+
+.preparationCard {
+  padding: 18px;
+  border: 1px solid rgba(244, 234, 215, 0.12);
+  border-radius: 22px;
+  background: var(--card);
+}
+
+.preparationSummary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+
+  strong {
+    color: var(--beige);
+    font-size: 14px;
+  }
+
+  p {
+    margin: 5px 0 0;
+    color: var(--sand);
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  .preparationPercentage {
+    color: var(--summit);
+    font-family: var(--font-display);
+    font-size: 25px;
+  }
+}
+
+.preparationBar {
+  height: 6px;
+  margin: 16px 0;
+  overflow: hidden;
+  border-radius: 20px;
+  background: rgba(244, 234, 215, 0.12);
+}
+
+.preparationBarFill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--moss), var(--summit));
+  transition: width 0.25s ease;
+}
+
+.taskList {
+  display: flex;
+  flex-direction: column;
+}
+
+.taskItem {
+  width: 100%;
+  min-height: 68px;
+  padding: 10px 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 0;
+  border-top: 1px solid rgba(244, 234, 215, 0.09);
+  background: transparent;
+  color: var(--beige);
+  text-align: left;
+  cursor: pointer;
+}
+
+.taskIcon {
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: rgba(190, 145, 75, 0.1);
+  color: var(--summit);
+  font-size: 19px;
+}
+
+.taskText {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  strong {
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  small {
+    color: var(--sand);
+    font-size: 10px;
+    line-height: 1.4;
+  }
+}
+
+.taskCheck {
+  flex-shrink: 0;
+  color: rgba(244, 234, 215, 0.35);
+  font-size: 22px;
+}
+
+.taskCompleted {
+  .taskCheck {
+    color: var(--summit);
+  }
+
+  .taskText strong {
+    color: var(--summit);
+  }
+}
+
+/* HISTORIAL */
+
+.textLink {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 5px 0;
+  border: 0;
+  background: transparent;
+  color: var(--summit);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.hikeList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hikeItem {
+  min-width: 0;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  border: 1px solid rgba(244, 234, 215, 0.1);
+  border-radius: 17px;
+  background: var(--card);
+}
+
+.hikeIcon {
+  flex: 0 0 39px;
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: rgba(190, 145, 75, 0.12);
+  color: var(--summit);
+  font-size: 20px;
+}
+
+.hikeInfo {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  > strong {
+    overflow: hidden;
+    color: var(--beige);
+    font-size: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--sand);
+    font-size: 10px;
+  }
+
+  ion-icon {
+    font-size: 12px;
+  }
+}
+
+.hikeDistance {
+  flex-shrink: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  color: var(--summit);
+
+  strong {
+    font-family: var(--font-display);
+    font-size: 21px;
+  }
+
+  small {
+    font-size: 10px;
+  }
+}
+
+/* ESTADOS VACÍOS Y MENSAJES */
+
+.emptyCard {
+  padding: 27px 20px;
+  border: 1px solid rgba(244, 234, 215, 0.1);
+  border-radius: 20px;
+  background: var(--card);
+  text-align: center;
+
+  > ion-icon {
+    color: var(--summit);
+    font-size: 35px;
+  }
+
+  h3 {
+    margin: 12px 0 7px;
+    color: var(--beige);
+    font-family: var(--font-display);
+    font-size: 20px;
+  }
+
+  p {
+    margin: 0 auto 17px;
+    max-width: 280px;
+    color: var(--sand);
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  button {
+    padding: 11px 20px;
+    border: 0;
+    border-radius: 25px;
+    background: var(--gradient-earth);
+    color: var(--forest-deep);
+    font-size: 12px;
+    font-weight: 700;
+  }
+}
+
+.statusMessage {
+  padding: 15px;
+  color: var(--sand);
+  font-size: 12px;
+}
+
+.errorBox {
+  padding: 16px;
+  border: 1px solid rgba(220, 110, 90, 0.25);
+  border-radius: 16px;
+  background: rgba(150, 60, 45, 0.1);
+  color: var(--sand);
+  font-size: 12px;
+
+  button {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 10px;
+    padding: 8px 12px;
+    border: 1px solid rgba(244, 234, 215, 0.2);
+    border-radius: 20px;
+    background: transparent;
+    color: var(--beige);
+  }
+}
+
+/* LOGROS */
+
+.achievementGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.achievementCard {
+  min-width: 0;
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  border: 1px solid rgba(244, 234, 215, 0.1);
+  border-radius: 18px;
+  background: var(--card);
+  opacity: 0.65;
+
+  > strong {
+    color: var(--beige);
+    font-family: var(--font-display);
+    font-size: 15px;
+  }
+
+  p {
+    min-height: 30px;
+    margin: 0;
+    color: var(--sand);
+    font-size: 10px;
+    line-height: 1.5;
+  }
+
+  > span {
+    color: var(--sand);
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+  }
+}
+
+.achievementUnlocked {
+  border-color: rgba(202, 159, 91, 0.4);
+  background: linear-gradient(
+    145deg,
+    rgba(190, 145, 75, 0.13),
+    var(--card)
+  );
+  opacity: 1;
+
+  > span {
+    color: var(--summit);
+  }
+}
+
+.achievementIcon {
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: rgba(190, 145, 75, 0.12);
+  color: var(--summit);
+  font-size: 21px;
+}
+
+/* OBJETIVO FINAL */
+
+.goalCard {
+  margin-top: 32px;
+  padding: 21px;
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  border: 1px solid rgba(202, 159, 91, 0.25);
+  border-radius: 22px;
+  background: linear-gradient(135deg, #2c3d2d, #19281d);
+
+  h2 {
+    margin: 6px 0;
+    color: var(--beige);
+    font-family: var(--font-display);
+    font-size: 21px;
+  }
+
+  p {
+    margin: 0;
+    color: var(--sand);
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  button {
+    margin-top: 14px;
+    padding: 10px 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    border: 0;
+    border-radius: 25px;
+    background: var(--gradient-earth);
+    color: var(--forest-deep);
+    font-size: 11px;
+    font-weight: 800;
+  }
+}
+
+.goalIcon {
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: rgba(202, 159, 91, 0.15);
+  color: var(--summit);
+  font-size: 23px;
+}
+
+/* PANTALLAS PEQUEÑAS */
+
+@media (max-width: 360px) {
+  .authenticatedScreen {
+    padding-right: 5%;
+    padding-left: 5%;
+  }
+
+  .statsGrid {
+    gap: 6px;
+  }
+
+  .statCard {
+    padding: 12px 5px;
+
+    > span {
+      font-size: 8px;
+    }
+  }
+
+  .preparationCard {
+    padding: 14px;
+  }
+
+  .achievementCard {
+    padding: 13px 10px;
+  }
+}
+
+/* MONTAÑA ILUSTRADA DE SENDRA */
+
+.summitCard {
+  background:
+    radial-gradient(
+      ellipse at 50% 45%,
+      rgba(80, 105, 67, 0.17),
+      transparent 70%
+    ),
+    linear-gradient(160deg, #172a1c, #0c1911);
+  border-color: rgba(244, 234, 215, 0.13);
+}
+
+.summitTop {
+  position: relative;
+  z-index: 2;
+}
+
+.summitPercentage {
+  margin-top: 5px;
+  color: var(--summit);
+  font-family: var(--font-display);
+  font-size: clamp(65px, 18vw, 90px);
+  font-weight: 800;
+  line-height: 0.95;
+
+  small {
+    font-size: 30px;
+  }
+}
+
+.summitTop p {
+  margin-top: 8px;
+  color: var(--sand);
+  font-size: 13px;
+}
+
+.ascentBadge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border: 1px solid rgba(244, 234, 215, 0.15);
+  border-radius: 30px;
+  background: rgba(5, 15, 9, 0.45);
+  color: var(--beige);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+
+  span {
+    color: var(--summit);
+    font-size: 17px;
+  }
+}
+
+.mountainIllustration {
+  position: relative;
+  width: 100%;
+  margin-top: 5px;
+  overflow: hidden;
+}
+
+.mountainSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 360px;
+  overflow: visible;
+}
+
+.mountainCaption {
+  position: relative;
+  margin: 0;
+  padding: 0 4px 3px;
+  color: var(--sand);
+  font-size: 11px;
+  line-height: 1.5;
+  text-align: center;
+}

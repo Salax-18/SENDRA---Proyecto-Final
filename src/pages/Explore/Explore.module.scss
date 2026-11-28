@@ -1,0 +1,353 @@
+
+.exploreContent {
+  --background: var(--forest-deep);
+  --border-radius: 28px;
+  overflow: hidden;
+}
+
+.exploreContainer {
+  width: 100%;
+  min-height: 100%;
+  padding: max(28px, env(safe-area-inset-top)) 6% 120px;
+  background: var(--forest-deep);
+  color: var(--beige);
+  overflow: hidden;
+
+  border-radius: 28px;
+}
+
+/* ENCABEZADO */
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.greeting {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--sand);
+}
+
+.mountainLogo {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+
+/* TÍTULO PRINCIPAL */
+
+.intro {
+  margin-top: 12px;
+
+  h1 {
+    margin: 0;
+
+    font-family: var(--font-display);
+    font-size: clamp(64px, 15vw, 88px);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -1px;
+    color: var(--beige);
+  }
+
+  p {
+    margin: 8px 0 24px;
+
+    font-family: var(--font-sans);
+    font-size: 16px;
+    color: var(--sand);
+  }
+}
+
+/* BUSCADOR */
+
+.searchContainer {
+  width: 100%;
+  min-height: 66px;
+  padding: 0 20px;
+
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  border: 1px solid rgba(244, 234, 215, 0.12);
+  border-radius: 28px;
+
+  background: var(--card);
+  color: var(--sand);
+
+  ion-icon {
+    font-size: 23px;
+    flex-shrink: 0;
+  }
+
+  input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+
+    font-family: var(--font-sans);
+    font-size: 16px;
+    color: var(--beige);
+
+    &::placeholder {
+      color: var(--sand);
+      opacity: 0.8;
+    }
+  }
+}
+
+/* FILTROS */
+
+.filters {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin: 20px -6% 0;
+  padding: 0 6% 8px;
+
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  button {
+    flex-shrink: 0;
+    min-height: 49px;
+    padding: 0 20px;
+    border-radius: 28px;
+
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+}
+
+.filterSettings {
+  width: 50px;
+  padding: 0 !important;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  background: var(--forest);
+  color: var(--summit);
+  font-size: 21px;
+}
+
+.filterButton {
+  border: 1px solid rgba(244, 234, 215, 0.12);
+  background: var(--card);
+  color: var(--sand);
+}
+
+.activeFilter {
+  border: none;
+  background: var(--earth);
+  color: var(--forest-deep);
+}
+
+/* CATÁLOGO DE RUTAS */
+
+.routesSection {
+  width: 100%;
+  margin-top: 38px;
+  padding-bottom: 30px;
+}
+
+.routesHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  margin-bottom: 26px;
+  padding: 0 4px;
+
+  strong {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--beige);
+  }
+
+  span {
+    padding: 7px 12px;
+    border: 1px solid rgba(244, 234, 215, 0.12);
+    border-radius: 20px;
+
+    font-family: var(--font-sans);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: var(--sand);
+  }
+}
+
+/* LISTA DE TARJETAS */
+
+.routesList {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 36px;
+
+  width: 100%;
+  margin: 0;
+  padding: 0 0 40px;
+}
+
+/* MENSAJE SIN RESULTADOS */
+
+.placeholder {
+  margin-top: 24px;
+  padding: 30px 15px;
+
+  border: 1px dashed rgba(244, 234, 215, 0.15);
+  border-radius: 18px;
+
+  text-align: center;
+  color: var(--sand);
+  font-family: var(--font-sans);
+  font-size: 14px;
+}
+
+
+/* VENTANA ÚNETE A LA CORDADA */
+
+.joinOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+
+  padding: 0 0 env(safe-area-inset-bottom);
+
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(5px);
+}
+
+.joinModal {
+  position: relative;
+  width: 100%;
+  max-width: 540px;
+  padding: 20px 24px 32px;
+
+  border: 1px solid rgba(244, 234, 215, 0.12);
+  border-radius: 24px 24px 0 0;
+
+  background: var(--forest);
+  color: var(--beige);
+
+  text-align: center;
+
+  animation: modalAppear 0.3s ease-out;
+}
+
+.modalHandle {
+  width: 125px;
+  height: 9px;
+  margin: 0 auto 36px;
+
+  border-radius: 20px;
+  background: rgba(244, 234, 215, 0.08);
+}
+
+.closeModal {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+
+  width: 34px;
+  height: 34px;
+
+  border: none;
+  border-radius: 50%;
+
+  background: rgba(244, 234, 215, 0.08);
+  color: var(--beige);
+  font-size: 20px;
+}
+
+.joinIcon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  margin-bottom: 22px;
+  color: var(--summit);
+}
+
+.joinModal h2 {
+  margin: 0 0 14px;
+
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 800;
+}
+
+.joinModal p {
+  max-width: 430px;
+  margin: 0 auto 28px;
+
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--sand);
+}
+
+.createAccountButton,
+.loginButton {
+  width: 100%;
+  min-height: 70px;
+  border: none;
+  border-radius: 40px;
+
+  font-family: var(--font-sans);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.createAccountButton {
+  margin-bottom: 14px;
+
+  background: linear-gradient(110deg, var(--summit), var(--clay));
+  color: var(--forest-deep);
+}
+
+.loginButton {
+  background: var(--forest-deep);
+  color: var(--beige);
+}
+
+@keyframes modalAppear {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

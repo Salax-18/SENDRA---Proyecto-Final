@@ -1,0 +1,1092 @@
+
+/* =========================================
+   CONTENEDOR GENERAL
+========================================= */
+
+.content {
+  --background: var(--forest-deep);
+}
+
+.page {
+  min-height: 100%;
+  padding-bottom: 115px;
+  background: var(--forest-deep);
+}
+
+/* =========================================
+   PERFIL PARA VISITANTES
+========================================= */
+
+.guestScreen {
+  position: relative;
+  min-height: calc(100dvh - 12px);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.backgroundImage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(5, 20, 11, 0.12) 0%,
+    rgba(5, 25, 14, 0.25) 25%,
+    rgba(5, 27, 15, 0.68) 48%,
+    rgba(5, 27, 15, 0.88) 70%,
+    rgba(5, 20, 11, 0.98) 100%
+  );
+}
+
+.guestContent {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 40px 7% 165px;
+  margin-top: auto;
+  color: var(--beige);
+
+  h1 {
+    max-width: 390px;
+    margin: 20px 0;
+    font-family: var(--font-display);
+    font-size: clamp(48px, 12vw, 66px);
+    font-weight: 800;
+    line-height: 0.88;
+  }
+
+  p {
+    max-width: 430px;
+    margin: 0 0 28px;
+    color: var(--sand);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.55;
+  }
+}
+
+.lockIcon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+
+  border: 1px solid rgba(244, 234, 215, 0.18);
+  border-radius: 50%;
+
+  color: var(--summit);
+  background: rgba(10, 20, 13, 0.45);
+  font-size: 23px;
+
+  transform: translateY(-48px);
+}
+
+.primaryButton,
+.secondaryButton {
+  width: 100%;
+  min-height: 68px;
+  border-radius: 40px;
+
+  font-family: var(--font-sans);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.primaryButton {
+  border: 1px solid rgba(255, 224, 160, 0.5);
+  background: linear-gradient(
+    110deg,
+    var(--summit),
+    var(--clay)
+  );
+  color: var(--forest-deep);
+}
+
+.secondaryButton {
+  margin-top: 14px;
+  border: 1px solid rgba(244, 234, 215, 0.18);
+  background: rgba(7, 18, 12, 0.35);
+  color: var(--beige);
+}
+
+/* =========================================
+   PERFIL AUTENTICADO
+========================================= */
+
+.authenticatedScreen {
+  color: var(--beige);
+}
+
+/* PORTADA */
+
+.profileCover {
+  position: relative;
+  width: 100%;
+  height: 300px;
+
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+      to bottom,
+      rgba(5, 15, 9, 0.1),
+      rgba(5, 20, 11, 0.15) 45%,
+      var(--forest-deep) 100%
+    );
+  }
+}
+
+.profileCoverLabel {
+  position: absolute;
+  z-index: 1;
+  top: 24px;
+  left: 6%;
+
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  color: var(--beige);
+}
+
+/* INFORMACIÓN DEL USUARIO */
+
+.userInfo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  padding: 0 6%;
+  margin-top: -75px;
+
+  h1 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 34px;
+    line-height: 1;
+  }
+
+  p {
+    margin: 8px 0 0;
+    color: var(--sand);
+    font-size: 14px;
+  }
+}
+
+.userDetails {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.avatar {
+  width: 94px;
+  height: 94px;
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  border: 4px solid var(--forest-deep);
+  border-radius: 30px;
+
+  background: linear-gradient(
+    130deg,
+    var(--summit),
+    var(--clay)
+  );
+
+  color: var(--forest-deep);
+  font-family: var(--font-display);
+  font-size: 42px;
+  font-weight: 800;
+}
+
+/* =========================================
+   ESTADÍSTICAS COMPACTAS
+========================================= */
+
+.statsSection {
+  padding: 25px 6%;
+  color: var(--beige);
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.statCard {
+  min-width: 0;
+  min-height: 100px;
+  padding: 12px 5px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+
+  text-align: center;
+
+  background: #142319;
+  border: 1px solid rgba(244, 234, 215, 0.1);
+  border-radius: 24px;
+
+  ion-icon {
+    color: var(--summit);
+    font-size: 20px;
+  }
+
+  strong {
+    color: var(--beige);
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+  }
+
+  span {
+    color: var(--sand);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    line-height: 1.2;
+  }
+}
+
+/* =========================================
+   EXPERIENCIA
+========================================= */
+
+.experienceSection {
+  padding: 15px 6% 25px;
+
+  h2 {
+    margin: 0 0 18px;
+    color: var(--beige);
+    font-family: var(--font-display);
+    font-size: 27px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.5px;
+  }
+}
+
+.experienceCard {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 22px;
+
+  background: linear-gradient(
+    135deg,
+    #1d3527,
+    #142319
+  );
+
+  border: 1px solid rgba(213, 166, 83, 0.2);
+  border-radius: 20px;
+}
+
+.experienceIcon {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(213, 166, 83, 0.14);
+  border-radius: 16px;
+
+  ion-icon {
+    color: var(--summit);
+    font-size: 27px;
+  }
+}
+
+.experienceInfo {
+  min-width: 0;
+
+  > span {
+    color: var(--summit);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+  }
+
+  h3 {
+    margin: 6px 0;
+    color: var(--beige);
+    font-family: var(--font-display);
+    font-size: 23px;
+    font-weight: 500;
+  }
+
+  p {
+    margin: 0;
+    color: var(--sand);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+}
+
+/* =========================================
+   HISTORIAL
+========================================= */
+
+.historySection {
+  padding: 15px 6% 25px;
+}
+
+.sectionHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+
+  h2 {
+    margin: 0;
+    color: var(--beige);
+    font-family: var(--font-display);
+    font-size: 27px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.5px;
+  }
+
+  span {
+    color: var(--sand);
+    font-family: var(--font-sans);
+    font-size: 12px;
+  }
+}
+
+/* HISTORIAL VACÍO */
+
+.emptyHistory {
+  padding: 30px 22px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+
+  background: #142319;
+  border: 1px solid rgba(244, 234, 215, 0.1);
+  border-radius: 20px;
+
+  > ion-icon {
+    color: var(--summit);
+    font-size: 38px;
+    margin-bottom: 12px;
+  }
+
+  h3 {
+    margin: 0 0 8px;
+    color: var(--beige);
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 500;
+  }
+
+  p {
+    max-width: 280px;
+    margin: 0 0 20px;
+    color: var(--sand);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  button {
+    padding: 12px 22px;
+    color: #142319;
+    background: var(--summit);
+    border: none;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+}
+
+/* LISTA DE CAMINATAS */
+
+.hikeList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hikeCard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+
+  background: #142319;
+  border: 1px solid rgba(244, 234, 215, 0.1);
+  border-radius: 18px;
+}
+
+.hikeIcon {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(213, 166, 83, 0.13);
+  border-radius: 13px;
+
+  ion-icon {
+    color: var(--summit);
+    font-size: 22px;
+  }
+}
+
+.hikeInfo {
+  min-width: 0;
+  flex: 1;
+
+  h3 {
+    margin: 0 0 7px;
+    color: var(--beige);
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  p,
+  > span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin: 4px 0 0;
+    color: var(--sand);
+    font-size: 11px;
+    overflow-wrap: anywhere;
+
+    ion-icon {
+      flex-shrink: 0;
+      font-size: 13px;
+      color: var(--summit);
+    }
+  }
+}
+
+.hikeDistance {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
+
+  strong {
+    color: var(--summit);
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 500;
+  }
+
+  span {
+    color: var(--sand);
+    font-size: 11px;
+  }
+}
+
+/* =========================================
+   PREFERENCIAS Y CONFIGURACIÓN
+========================================= */
+
+.settingsSection {
+  padding: 25px 6%;
+  color: var(--beige);
+
+  h2 {
+    margin: 0 0 16px;
+    font-family: var(--font-display);
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 1;
+  }
+}
+
+.settingsCard {
+  overflow: hidden;
+
+  background: #142319;
+  border: 1px solid rgba(244, 234, 215, 0.12);
+  border-radius: 34px;
+}
+
+.preferenceRow,
+.configurationRow {
+  min-height: 61px;
+  padding: 12px 20px;
+
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  border-bottom: 1px solid rgba(244, 234, 215, 0.1);
+
+  > ion-icon:first-child {
+    flex-shrink: 0;
+    color: var(--clay);
+    font-size: 23px;
+  }
+
+  > span {
+    flex: 1;
+    color: var(--beige);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+}
+
+/* INTERRUPTORES */
+
+.toggle {
+  width: 45px;
+  height: 25px;
+  flex-shrink: 0;
+  padding: 3px;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+
+  background: #303b32;
+  border: none;
+  border-radius: 30px;
+  transition: background 0.2s ease;
+
+  span {
+    width: 19px;
+    height: 19px;
+    display: block;
+
+    background: #07130c;
+    border-radius: 50%;
+    transition: transform 0.2s ease;
+  }
+}
+
+.toggleActive {
+  background: var(--clay);
+
+  span {
+    transform: translateX(20px);
+  }
+}
+
+/* OPCIONES DE CONFIGURACIÓN */
+
+.configurationRow {
+  min-height: 65px;
+
+  .rowArrow {
+    flex-shrink: 0;
+    color: var(--sand);
+    font-size: 19px;
+  }
+}
+
+/* CERRAR SESIÓN */
+
+.settingsCard .logoutButton {
+  width: 100%;
+  min-height: 65px;
+  padding: 0 20px;
+
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  border: none;
+  border-radius: 0;
+  background: transparent;
+
+  color: #e66c53;
+  font-family: var(--font-sans);
+  font-size: 15px;
+
+  ion-icon {
+    color: #e66c53;
+    font-size: 22px;
+  }
+}
+
+/* =========================================
+   MENSAJES DE ESTADO
+========================================= */
+
+.statusMessage,
+.errorMessage {
+  padding: 16px;
+  color: var(--sand);
+  font-size: 13px;
+  line-height: 1.5;
+  background: #142319;
+  border-radius: 14px;
+}
+
+.errorMessage {
+  color: #e99a83;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 360px) {
+
+  .statsGrid {
+    gap: 6px;
+  }
+
+  .statCard {
+    min-height: 95px;
+    padding: 10px 4px;
+
+    ion-icon {
+      font-size: 18px;
+    }
+
+    strong {
+      font-size: 19px;
+    }
+
+    span {
+      font-size: 9px;
+    }
+  }
+
+  .experienceCard {
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .settingsSection h2 {
+    font-size: 29px;
+  }
+
+  .preferenceRow,
+  .configurationRow {
+    padding: 12px 15px;
+    gap: 12px;
+  }
+
+  .preferenceRow > span,
+  .configurationRow > span {
+    font-size: 13px;
+  }
+}
+
+/* =========================================
+   HISTORIAL PLEGABLE
+========================================= */
+
+.historyToggle {
+  width: 100%;
+  padding: 8px 0;
+  margin-bottom: 16px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  border: none;
+  background: transparent;
+  color: var(--beige);
+  text-align: left;
+  cursor: pointer;
+
+  > ion-icon {
+    flex-shrink: 0;
+    color: var(--summit);
+    font-size: 22px;
+  }
+}
+
+.historyToggle .sectionHeading {
+  flex: 1;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  strong {
+    color: var(--beige);
+    font-family: var(--font-display);
+    font-size: 27px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.5px;
+  }
+
+  span {
+    color: var(--sand);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    white-space: nowrap;
+  }
+}
+
+.historyContent {
+  animation: historyAppear 0.25s ease;
+}
+
+@keyframes historyAppear {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   ACCIONES DE LAS CAMINATAS
+========================================= */
+
+.hikeCard {
+  position: relative;
+}
+
+.hikeActions {
+  position: relative;
+  align-self: flex-start;
+  flex-shrink: 0;
+  margin-left: -5px;
+}
+
+.hikeMenuButton {
+  width: 30px;
+  height: 34px;
+  padding: 0;
+
+  display: grid;
+  place-items: center;
+
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--sand);
+
+  ion-icon {
+    font-size: 20px;
+  }
+
+  &:hover {
+    background: rgba(244, 234, 215, 0.08);
+  }
+}
+
+.hikeMenu {
+  position: absolute;
+  z-index: 20;
+  top: 36px;
+  right: 0;
+
+  width: 185px;
+  padding: 6px;
+
+  background: #203529;
+  border: 1px solid rgba(244, 234, 215, 0.15);
+  border-radius: 12px;
+
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+
+  button {
+    width: 100%;
+    padding: 12px 10px;
+
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+
+    color: #e99a83;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+
+    ion-icon {
+      font-size: 17px;
+    }
+
+    &:hover {
+      background: rgba(230, 108, 83, 0.1);
+    }
+  }
+}
+
+/* =========================================
+   MODAL DE ELIMINACIÓN
+========================================= */
+
+.deleteOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+
+  padding: 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(3, 12, 7, 0.82);
+  backdrop-filter: blur(5px);
+}
+
+.deleteModal {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  padding: 30px 24px 24px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  background: #17281d;
+  border: 1px solid rgba(213, 166, 83, 0.25);
+  border-radius: 25px;
+
+  text-align: center;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+
+  h2 {
+    margin: 17px 0 10px;
+    color: var(--beige);
+    font-family: var(--font-display);
+    font-size: 29px;
+    font-weight: 600;
+  }
+
+  > p {
+    margin: 0 0 12px;
+    color: var(--sand);
+    font-size: 13px;
+    line-height: 1.55;
+
+    strong {
+      color: var(--beige);
+    }
+  }
+}
+
+.closeModalButton {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+
+  width: 32px;
+  height: 32px;
+
+  display: grid;
+  place-items: center;
+
+  border: none;
+  border-radius: 50%;
+  background: rgba(244, 234, 215, 0.08);
+  color: var(--sand);
+
+  ion-icon {
+    font-size: 20px;
+  }
+}
+
+.deleteIcon {
+  width: 58px;
+  height: 58px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 18px;
+  background: rgba(230, 108, 83, 0.12);
+
+  ion-icon {
+    color: #e66c53;
+    font-size: 27px;
+  }
+}
+
+.deleteWarning {
+  margin: 4px 0 22px !important;
+  color: #e99a83 !important;
+  font-size: 11px !important;
+}
+
+.confirmDeleteButton,
+.cancelDeleteButton {
+  width: 100%;
+  min-height: 48px;
+  border-radius: 30px;
+
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.confirmDeleteButton {
+  border: 1px solid rgba(230, 108, 83, 0.4);
+  background: #743d32;
+  color: #fff0e9;
+
+  &:disabled {
+    opacity: 0.55;
+  }
+}
+
+.cancelDeleteButton {
+  margin-top: 10px;
+  border: 1px solid rgba(244, 234, 215, 0.15);
+  background: transparent;
+  color: var(--beige);
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 360px) {
+  .historyToggle .sectionHeading strong {
+    font-size: 23px;
+  }
+
+  .hikeActions {
+    margin-left: -8px;
+  }
+
+  .deleteModal {
+    padding: 26px 18px 20px;
+  }
+}
+
+/* =========================================
+   MAPAS DE CAMINATAS GUARDADAS
+========================================= */
+
+.hikeItem {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.viewMapButton {
+  width: fit-content;
+  min-height: 34px;
+  margin-left: 55px;
+  padding: 6px 12px;
+
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  border: 1px solid rgba(213, 166, 83, 0.2);
+  border-radius: 20px;
+
+  background: rgba(213, 166, 83, 0.08);
+  color: var(--summit);
+
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+
+  ion-icon {
+    font-size: 15px;
+  }
+}
+
+.savedMapContainer {
+  padding: 10px;
+  background: #142319;
+  border: 1px solid rgba(244, 234, 215, 0.1);
+  border-radius: 18px;
+  animation: historyAppear 0.25s ease;
+
+  :global(.leaflet-container) {
+    border-radius: 12px;
+  }
+}
+
+.mapDescription {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 10px 4px 2px;
+
+  color: var(--sand);
+  font-size: 11px;
+
+  ion-icon {
+    color: var(--summit);
+    font-size: 15px;
+  }
+}
+
+.noMapData {
+  min-height: 120px;
+  padding: 20px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  border-radius: 12px;
+  background: #1d3527;
+  color: var(--sand);
+  text-align: center;
+
+  ion-icon {
+    color: var(--summit);
+    font-size: 27px;
+  }
+
+  p {
+    margin: 0;
+    font-size: 12px;
+  }
+}
+
+

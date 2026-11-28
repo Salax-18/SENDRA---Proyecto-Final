@@ -1,0 +1,245 @@
+
+.welcomeContent {
+  --background: var(--forest-deep);
+}
+
+.welcomeContainer {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 600px;
+  overflow: hidden;
+  background: var(--forest-deep);
+  color: var(--beige);
+}
+
+/* VIDEO DE FONDO */
+
+.backgroundVideo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+  animation: kenburns 18s ease-out both;
+}
+
+/* DEGRADADO SOBRE EL VIDEO */
+
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(149, 103, 44, 0.28) 0%,
+      rgba(208, 151, 75, 0.20) 35%,
+      rgba(155, 103, 43, 0.24) 65%,
+      rgba(19, 26, 19, 0.65) 85%,
+      var(--forest-deep) 100%
+    ),
+    radial-gradient(
+      ellipse at 50% 35%,
+      rgba(244, 184, 91, 0.30) 0%,
+      rgba(218, 151, 62, 0.16) 50%,
+      transparent 85%
+    );
+
+  pointer-events: none;
+}
+
+
+
+/* IDENTIDAD DE SENDRA */
+
+.brand {
+  position: absolute;
+  top: max(28px, env(safe-area-inset-top));
+  left: 6%;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brandLogo {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.brandName {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--forest);
+  text-transform: uppercase;
+}
+/* CONTENIDO PRINCIPAL */
+
+.welcomeInfo {
+  position: absolute;
+  z-index: 2;
+
+  left: 6%;
+  right: 6%;
+  bottom: max(55px, calc(env(safe-area-inset-bottom) + 35px));
+
+  animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+ h1 {
+  margin: 0;
+
+  font-family: var(--font-display);
+  font-size: clamp(72px, 18vw, 110px);
+  font-weight: 800;
+  line-height: 0.85;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--beige);
+}
+}
+
+/* FRASE DE BIENVENIDA */
+
+
+.tagline {
+  margin: 18px 0 48px;
+
+  font-family: var(--font-serif);
+  font-size: clamp(21px, 5vw, 29px);
+  font-weight: 600;
+  font-style: italic;
+  line-height: 1.4;
+
+  color: #CA8F2B;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+}
+
+
+/* BOTÓN DESCUBRIR */
+
+.discoverButton {
+  width: 100%;
+  min-height: 70px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50px;
+
+  background: var(--gradient-earth);
+  color: var(--forest-deep);
+
+  font-family: var(--font-sans);
+  font-size: 18px;
+  font-weight: 700;
+
+  box-shadow: var(--shadow-glow);
+
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+
+  span {
+    font-size: 25px;
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+/* ACCESO AL LOGIN */
+
+.loginText {
+  margin: 18px 0 0;
+
+  text-align: center;
+
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 400;
+
+  color: var(--sand);
+
+  button {
+    padding: 0;
+    border: none;
+    background: transparent;
+
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: 700;
+
+    color: var(--beige);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    cursor: pointer;
+  }
+}
+
+/* ANIMACIONES */
+
+@keyframes kenburns {
+  from {
+    transform: scale(1.14) translateY(2%);
+  }
+
+  to {
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+    filter: blur(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* AJUSTES PARA PANTALLAS PEQUEÑAS */
+
+@media (max-height: 700px) {
+  .welcomeInfo h1 {
+    font-size: clamp(64px, 16vw, 95px);
+  }
+
+  .tagline {
+    margin: 12px 0 25px;
+    font-size: 21px;
+  }
+
+  .discoverButton {
+    min-height: 58px;
+  }
+}
+
+/* PANTALLAS GRANDES */
+
+@media (min-width: 768px) {
+  .welcomeInfo {
+    max-width: 620px;
+  }
+}

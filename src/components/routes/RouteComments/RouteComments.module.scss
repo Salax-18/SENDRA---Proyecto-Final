@@ -1,0 +1,204 @@
+
+.container {
+  margin-top: 16px;
+  padding: 28px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  color: #f2efe5;
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+
+  h2 {
+    margin: 0;
+    color: #f2efe5;
+    font-size: 17px;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 5px 0 0;
+    color: #c5c9bd;
+    font-size: 12px;
+  }
+}
+
+.headingIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: #dfcda9;
+  color: #193d30;
+  font-size: 21px;
+}
+
+.form {
+  padding: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  background: #14221a;
+  margin-bottom: 24px;
+}
+
+.textarea {
+  --padding-start: 0;
+  --padding-end: 0;
+  --padding-top: 4px;
+  --padding-bottom: 8px;
+  --color: #f2efe5;
+  --placeholder-color: #b9c0b4;
+  --placeholder-opacity: 1;
+  font-size: 14px;
+}
+
+.formFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+
+  span {
+    color: #c5c9bd;
+    font-size: 11px;
+  }
+
+  ion-button {
+    --background: #dfcda9;
+    --background-hover: #ead9b8;
+    --color: #193d30;
+    --border-radius: 10px;
+    --opacity: 1;
+    margin: 0;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  ion-button[disabled] {
+    --background: #a99b7d;
+    --color: #263b30;
+    --opacity: 0.8;
+  }
+}
+
+.commentList {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.comment {
+  display: flex;
+  gap: 12px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #dfcda9;
+  color: #193d30;
+  font-weight: 700;
+}
+
+.commentBody {
+  flex: 1;
+  min-width: 0;
+
+  p {
+    margin: 9px 0;
+    color: #e5e6dc;
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+}
+
+.commentHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+
+  strong {
+    color: #f2efe5;
+    font-size: 13px;
+  }
+
+  span {
+    color: #c5c9bd;
+    font-size: 10px;
+  }
+}
+
+.deleteButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 0;
+  border: none;
+  background: transparent;
+  color: #e49a83;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.loginMessage {
+  padding: 18px;
+  margin-bottom: 22px;
+  border-radius: 12px;
+  background: #25392d;
+  text-align: center;
+
+  p {
+    margin: 0 0 5px;
+    color: #f2efe5;
+    font-weight: 700;
+  }
+
+  span {
+    color: #c5c9bd;
+    font-size: 12px;
+  }
+}
+
+.loading,
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 30px 12px;
+  color: #c5c9bd;
+  text-align: center;
+  font-size: 12px;
+
+  ion-icon {
+    font-size: 28px;
+  }
+
+  p {
+    margin: 0;
+    color: #f2efe5;
+    font-weight: 600;
+  }
+}
+
+.error {
+  color: #ff9d8b;
+  font-size: 12px;
+}

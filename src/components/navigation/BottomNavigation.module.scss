@@ -1,0 +1,60 @@
+
+.bottomNavigation {
+  position: fixed;
+  z-index: 900;
+  bottom: 12px;
+  left: 12px;
+
+  width: calc(100% - 24px);
+  min-height: 88px;
+  box-sizing: border-box;
+
+  padding: 8px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 6px;
+
+  background: #142319;
+  border: 1px solid rgba(244, 234, 215, 0.12);
+  border-radius: 36px;
+
+  overflow: hidden;
+}
+
+.navItem {
+  flex: 1;
+  min-width: 0;
+  height: 70px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+
+  border: none;
+  border-radius: 28px;
+  background: transparent;
+
+  color: var(--sand);
+  opacity: 0.8;
+
+  ion-icon {
+    font-size: 23px;
+  }
+
+  span {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+}
+
+.active {
+  background: #203126;
+  color: var(--summit);
+  opacity: 1;
+}
